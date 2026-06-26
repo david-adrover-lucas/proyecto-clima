@@ -1,0 +1,328 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #e9f4f8;
+    color: #10212a;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    background: #ffb703;
+    color: #15202b;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 12px 18px;
+}
+
+button:hover {
+    background: #fb8500;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #b7cad3;
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: #10212a;
+}
+
+.app {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.panel,
+.resultado,
+.mapa-seccion {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #cfe0e7;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(17, 43, 56, 0.12);
+}
+
+.busqueda {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 520px);
+    align-items: end;
+    gap: 24px;
+    padding: 28px;
+    background:
+        linear-gradient(135deg, rgba(16, 71, 96, 0.9), rgba(51, 139, 140, 0.86)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+.etiqueta {
+    margin: 0 0 8px;
+    color: #ffdf87;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.buscador {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+.resultado {
+    margin-top: 18px;
+    padding: 24px;
+}
+
+.estado-vacio {
+    min-height: 120px;
+    display: grid;
+    place-items: center;
+    color: #55707b;
+    text-align: center;
+}
+
+.clima-principal {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #d8e7ed;
+}
+
+.clima-principal .etiqueta {
+    color: #337b84;
+}
+
+.descripcion {
+    margin: 8px 0 0;
+    font-size: 1.15rem;
+    text-transform: capitalize;
+}
+
+.temperatura {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.temperatura img {
+    width: 112px;
+    height: 112px;
+}
+
+.temperatura strong {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+.grid-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.dato {
+    min-height: 78px;
+    border: 1px solid #d8e7ed;
+    border-radius: 8px;
+    padding: 12px;
+    background: #f8fcfd;
+}
+
+.dato span,
+.dato strong {
+    display: block;
+}
+
+.dato span {
+    color: #607985;
+    font-size: 0.86rem;
+}
+
+.dato strong {
+    margin-top: 8px;
+    font-size: 1.1rem;
+}
+
+.json-card {
+    margin-top: 18px;
+    border: 1px solid #d8e7ed;
+    border-radius: 8px;
+    background: #10212a;
+    color: #d6f4ff;
+}
+
+.json-card summary {
+    cursor: pointer;
+    padding: 14px;
+    font-weight: 700;
+}
+
+.json-card pre {
+    overflow: auto;
+    max-height: 420px;
+    margin: 0;
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.86rem;
+    text-align: left;
+}
+
+.mapa-seccion {
+    margin-top: 18px;
+    padding: 24px;
+}
+
+.mapa-encabezado {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.mapa-encabezado .etiqueta {
+    color: #337b84;
+}
+
+.mapa-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+}
+
+#mapa {
+    width: 100%;
+    min-height: 560px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #bfd3db;
+}
+
+.capitales-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 560px;
+}
+
+#estadoMapa {
+    color: #55707b;
+    font-size: 0.9rem;
+}
+
+#listaCapitales {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+    max-height: 480px;
+    padding-right: 4px;
+}
+
+.capital-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    width: 100%;
+    border: 1px solid #d8e7ed;
+    background: #f8fcfd;
+    color: #10212a;
+    text-align: left;
+}
+
+.capital-item:hover {
+    background: #e3f3f6;
+}
+
+.capital-item span,
+.capital-item small {
+    min-width: 0;
+}
+
+.capital-item strong,
+.capital-item small {
+    display: block;
+}
+
+.capital-item small {
+    color: #607985;
+}
+
+.capital-item > small {
+    grid-column: 1 / -1;
+    text-transform: capitalize;
+}
+
+.popup-clima {
+    display: grid;
+    min-width: 150px;
+    gap: 2px;
+}
+
+.popup-clima b {
+    font-size: 1.4rem;
+}
+
+.popup-clima small {
+    text-transform: capitalize;
+}
+
+.popup-icono {
+    width: 46px;
+    height: 46px;
+}
+
+@media (max-width: 820px) {
+    .busqueda,
+    .mapa-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-encabezado,
+    .clima-principal {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .buscador {
+        grid-template-columns: 1fr;
+    }
+
+    #mapa,
+    .capitales-panel {
+        min-height: 420px;
+    }
+}

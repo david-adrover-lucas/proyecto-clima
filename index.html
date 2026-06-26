@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="stily.css">
+</head>
+<body>
+    <main class="app">
+        <section class="panel busqueda">
+            <div>
+                <p class="etiqueta">OpenWeather</p>
+                <h1>App del Clima</h1>
+            </div>
+
+            <div class="buscador">
+                <input type="text" id="ciudad" placeholder="Ingresa una ciudad">
+                <button id="buscar">Buscar</button>
+            </div>
+        </section>
+
+        <section id="resultado" class="resultado estado-vacio">
+            Busca una ciudad para ver todos los datos disponibles.
+        </section>
+
+        <section class="mapa-seccion">
+            <div class="mapa-encabezado">
+                <div>
+                    <p class="etiqueta">Mapa mundial</p>
+                    <h2>Clima por capitales</h2>
+                </div>
+                <button id="cargarCapitales">Cargar capitales</button>
+            </div>
+
+            <div class="mapa-layout">
+                <div id="mapa"></div>
+                <aside class="capitales-panel">
+                    <input type="text" id="filtroCapital" placeholder="Filtrar pais o capital">
+                    <div id="estadoMapa">Presiona "Cargar capitales".</div>
+                    <div id="listaCapitales"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
